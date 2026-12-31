@@ -1,0 +1,533 @@
+# 12-months-12-letters
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Months, 12 Letters ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #fff0f3, #fce4ec, #fff7f0);
+  color: #603b48;
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 55px 20px 25px;
+}
+
+.heart {
+  font-size: 35px;
+  animation: heartbeat 1.5s infinite;
+}
+
+h1 {
+  color: #b54768;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: auto;
+  color: #805969;
+}
+
+.intro {
+  margin: 15px auto 30px;
+  max-width: 520px;
+  padding: 0 20px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 650px;
+  margin: auto;
+  padding: 15px;
+}
+
+.envelope {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid #f0c3d0;
+  border-radius: 18px;
+  padding: 23px 8px;
+  box-shadow: 0 5px 15px rgba(160,75,105,0.09);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.envelope:not(.locked):active {
+  transform: scale(0.96);
+}
+
+.envelope .emoji {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.envelope h3 {
+  color: #a74766;
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+.envelope p {
+  font-size: 12px;
+  margin: 7px 0 0;
+  color: #987483;
+}
+
+.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.locked .emoji {
+  filter: grayscale(0.6);
+}
+
+.note {
+  margin: 25px 20px;
+  font-size: 13px;
+  color: #987483;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 25px 15px 40px;
+  color: #a74766;
+  font-size: 14px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(48, 25, 36, 0.72);
+  z-index: 10;
+  padding: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter {
+  background: #fffaf4;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 30px 23px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  animation: appear 0.35s ease;
+  text-align: left;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #b54768;
+  font-size: 24px;
+  margin-top: 5px;
+}
+
+.letter-content {
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-line;
+  color: #674653;
+}
+
+.signature {
+  text-align: right;
+  color: #b54768;
+  font-weight: bold;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+.close {
+  display: block;
+  margin: 25px auto 0;
+  border: none;
+  background: #b54768;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="heart">❤️</div>
+  <h1>12 Months, 12 Letters</h1>
+  <div class="subtitle">
+    A little piece of my heart for every month of 2027.
+    <br>My Dearest Vinolia ❤️
+  </div>
+</header>
+
+<div class="intro">
+  A new year means twelve new chapters, countless memories
+  and a thousand more reasons to love you.
+  <br><br>
+  I've written something for you every month.
+  Open each letter when its month arrives.
+  Every word comes straight from my heart. 💌
+</div>
+
+<div class="grid" id="letters"></div>
+
+<div class="note">
+  One letter for every month. Twelve reminders that you're loved.
+  <br>Come back every month for a new little surprise. ❤️
+</div>
+
+<footer>
+  Made with love, just for you.
+  <br><br>
+  Forever yours,<br>
+  <b>Your Bava ❤️</b>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="letter">
+    <h2 id="letterTitle"></h2>
+    <div class="letter-content" id="letterText"></div>
+    <div class="signature">
+      With love,<br>
+      Your Bava ❤️
+    </div>
+    <button class="close" onclick="closeLetter()">Close ❤️</button>
+  </div>
+</div>
+
+<script>
+const letters = [
+{
+month: "January",
+emoji: "❤️",
+theme: "A beautiful beginning",
+title: "A New Year, A Thousand More Reasons to Love You",
+text: `My Dearest Vinolia,
+
+A new year has begun, but there's one thing I never want to change — having you as my favourite person.
+
+I don't know what every month of this year will bring, but I know I want to make beautiful memories with you through all of them.
+
+I hope this year brings you happiness, peace, success and everything your heart has been wishing for.
+
+And whenever life gets difficult, remember that you have someone who believes in you, cares for you and wants to see you smile.
+
+Let's make 2027 a beautiful chapter in our story.
+
+Happy New Year, my love. ❤️`
+},
+{
+month: "February",
+emoji: "💕",
+theme: "Why I fell for you",
+title: "A Thousand Little Things About You",
+text: `My Dearest Vinolia,
+
+Sometimes I wonder whether you really know how special you are to me.
+
+It's not just one thing that made me fall for you. It's the little things, your smile, your words, your way of being yourself and the happiness you bring into my life.
+
+I don't need a perfect person. I just want you, exactly as you are.
+
+If I had to choose all over again, my heart would still find its way to you.
+
+You are my favourite kind of happiness.
+
+I love you, my girl. ❤️`
+},
+{
+month: "March",
+emoji: "🌷",
+theme: "You're my happiness",
+title: "You Make Ordinary Days Special",
+text: `My Love,
+
+Do you know what I love most about having you in my life?
+
+Even an ordinary day can become special because of you.
+
+A simple conversation, a little laugh, a random message or just knowing that you're there can make my day better.
+
+I may not say it every single time, but you make my life brighter in so many little ways.
+
+Thank you for being you, Vinolia.
+
+Never underestimate how much happiness you bring into my world.
+
+Your Bava loves you. ❤️`
+},
+{
+month: "April",
+emoji: "🌸",
+theme: "Through every season",
+title: "Through Every Season",
+text: `My Dearest Vinolia,
+
+Life will not always be sunshine and beautiful days.
+
+There may be moments when we disagree, days when things don't go as planned and times when we have to be patient with each other.
+
+But I want you to know that I don't want to love you only when everything is easy.
+
+I want to understand you, grow with you, learn with you and stand beside you through every season.
+
+Whatever this year brings, I hope we keep choosing kindness, patience and each other.
+
+Always with you. ❤️`
+},
+{
+month: "May",
+emoji: "😘",
+theme: "Little things I adore",
+title: "The Little Things I Adore About You",
+text: `Hey my beautiful girl,
+
+Today I just want to remind you that it's the little things about you that make you so special to me.
+
+Your smile, your expressions, your way of talking, your silly moments and even the little things you probably don't notice about yourself.
+
+I wish you could see yourself through my eyes for just one moment.
+
+Maybe then you'd understand why I smile whenever I think about you.
+
+Never stop being the wonderful person you are.
+
+Sending you the biggest hug and lots of love. ❤️`
+},
+{
+month: "June",
+emoji: "🤗",
+theme: "Even on difficult days",
+title: "I'm On Your Side",
+text: `My Love,
+
+If today feels heavy, please remember that you don't have to face everything alone.
+
+You don't always have to be strong. You don't have to hide your worries or pretend that everything is fine.
+
+I may not have solutions to every problem, but I can listen, understand and remind you that you are not alone.
+
+I want to be someone with whom you can be completely yourself.
+
+Whatever happens, never forget how precious you are.
+
+Take care of yourself, Vinolia. You deserve so much happiness.
+
+I'm always cheering for you. ❤️`
+},
+{
+month: "July",
+emoji: "💌",
+theme: "If I could hold you",
+title: "If I Could Be Beside You Right Now",
+text: `My Dearest Vinolia,
+
+If I could be beside you right now, I wouldn't need a special occasion.
+
+I'd just want to hold your hand, look at you, make you smile and spend a little time with you.
+
+Sometimes words aren't enough to express how much I miss someone.
+
+So if you're missing me today, imagine a warm hug from me.
+
+Until we get to share those moments, keep this little letter close to your heart.
+
+No matter how busy life gets, you have a special place in mine.
+
+Missing you, my love. ❤️`
+},
+{
+month: "August",
+emoji: "✨",
+theme: "My favourite person",
+title: "My Favourite Person",
+text: `Hello Vinolia,
+
+Out of all the people I could talk to, laugh with and share my little stories with, you are the person who holds such a special place in my heart.
+
+I love the comfort of knowing I can share my happiness with you.
+
+I love the little moments that become memories without us even realising it.
+
+And I hope I make you feel as special as you make me feel.
+
+You are not just someone in my life. You are someone I'm genuinely grateful for.
+
+Keep smiling, my favourite person. ❤️`
+},
+{
+month: "September",
+emoji: "🌹",
+theme: "A thousand reasons",
+title: "If You Ever Wonder How Much I Love You",
+text: `My Love,
+
+If you ever wonder how much you mean to me, I hope you remember this letter.
+
+I love you on the days when you're smiling and on the days when you're quiet.
+
+I love your confidence and your vulnerable moments.
+
+I love your strengths and the little imperfections that make you human.
+
+I don't expect you to be perfect. I just want us to be real with each other.
+
+There are so many things I could say, but one simple truth will always remain:
+
+I'm grateful that you're part of my story.
+
+I love you, Vinolia. ❤️`
+},
+{
+month: "October",
+emoji: "🫶",
+theme: "Growing together",
+title: "Let's Grow Together",
+text: `My Dearest Vinolia,
+
+I hope we never stop learning about each other.
+
+I hope we keep discovering new things, making silly memories, supporting each other's dreams and becoming better people together.
+
+I don't want our story to be about being perfect.
+
+I want it to be about understanding, forgiving, respecting and choosing each other even when life isn't simple.
+
+May we celebrate each other's achievements and encourage each other through every challenge.
+
+Whatever we dream of, I hope we keep inspiring each other to reach it.
+
+Let's grow together, my love. ❤️`
+},
+{
+month: "November",
+emoji: "🥰",
+theme: "My forever choice",
+title: "I'd Still Choose You",
+text: `My Beautiful Vinolia,
+
+If someone asked me what one of my favourite choices in life was, I'd smile and think of you.
+
+Because having you in my life is something I never want to take for granted.
+
+I know we both have our own dreams, responsibilities and journeys.
+
+But I hope we always make room for each other in those journeys.
+
+I don't know every detail of tomorrow, but I know that I want to keep making beautiful memories with you.
+
+Today, tomorrow and in all the little moments in between, I'm glad it's you.
+
+Always yours. ❤️`
+},
+{
+month: "December",
+emoji: "🎄",
+theme: "One year of loving you",
+title: "Our Beautiful 2027",
+text: `My Dearest Vinolia,
+
+And just like that, we've reached the last letter of 2027.
+
+Twelve months, twelve little messages and countless moments that I hope made you smile.
+
+I hope this year gave you reasons to be proud of yourself, memories worth keeping and happiness you truly deserve.
+
+If I could write one more thing at the end of this year, it would be this:
+
+Thank you for being part of my life. Thank you for every smile, every conversation and every memory.
+
+This isn't the end of our story. It's just another beautiful chapter.
+
+Here's to more love, more laughter and more memories together.
+
+I love you, Vinolia. More than these twelve letters could ever say. ❤️`
+}
+];
+
+const grid = document.getElementById("letters");
+const currentDate = new Date();
+const currentYear = currentDate.getFullYear();
+const currentMonth = currentYear < 2027 ? 0 :
+                     currentYear > 2027 ? 11 :
+                     currentDate.getMonth();
+
+letters.forEach((letter, index) => {
+  const unlocked = currentYear > 2027 ||
+                   (currentYear === 2027 && index <= currentMonth);
+
+  const card = document.createElement("div");
+  card.className = "envelope" + (unlocked ? "" : " locked");
+
+  card.innerHTML = `
+    <div class="emoji">${unlocked ? letter.emoji : "🔒"}</div>
+    <h3>${letter.month}</h3>
+    <p>${unlocked ? letter.theme : "Opens " + letter.month + " 1, 2027"}</p>
+  `;
+
+  if (unlocked) {
+    card.onclick = () => openLetter(index);
+  }
+
+  grid.appendChild(card);
+});
+
+function openLetter(index) {
+  const letter = letters[index];
+  document.getElementById("letterTitle").textContent = letter.title;
+  document.getElementById("letterText").textContent = letter.text;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeLetter() {
+  document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+  if (event.target === this) closeLetter();
+});
+</script>
+
+</body>
+</html>
